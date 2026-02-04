@@ -9,25 +9,25 @@ public class GestorPedidos {
     /**
      * Calcula el precio final pero tiene muy malas prácticas.
      *
-     * @param c Cantidad de productos
+     * @param quantity Cantidad de productos
      * @param p Precio unitario
      * @param t Tipo de cliente (1 = VIP, 2 = Normal, 3 = Nuevo)
      * @return precio final
      */
-    public double calcular(int c, double p, int t) {
+    public double calcular(int quantity, double p, int t) {
         double res = 0;
 
         // Validacion basica
-        if (c <= 0 || p <= 0) {
+        if (quantity <= 0 || p <= 0) {
             return -1; // Codigo de error
         }
 
         // Logica compleja y sucia
-        if (c > 50) {
+        if (quantity > 50) {
             // Descuento por volumen grande
-            res = c * p * 0.90; 
+            res = quantity * p * 0.90; 
         } else {
-            res = c * p;
+            res = quantity * p;
         }
 
         if (t == 1) {
