@@ -14,34 +14,34 @@ public class GestorPedidos {
      * @param t Tipo de cliente (1 = VIP, 2 = Normal, 3 = Nuevo)
      * @return precio final
      */
-    public double calcular(int quantity, double p, int t) {
+    public double calcular(int quantity, double precio, int tipoCliente) {
         double res = 0;
 
         // Validacion basica
-        if (quantity <= 0 || p <= 0) {
+        if (quantity <= 0 || precio <= 0) {
             return -1; // Codigo de error
         }
 
         // Logica compleja y sucia
         if (quantity > 50) {
             // Descuento por volumen grande
-            res = quantity * p * 0.90; 
+            res = quantity * precio * 0.90; 
         } else {
-            res = quantity * p;
+            res = quantity * precio;
         }
 
-        if (t == 1) {
+        if (tipoCliente == 1) {
             // Cliente VIP: 5% extra descuento
             res = res - (res * 0.05);
             // IVA VIP (reducido por alguna razon ficticia)
             res = res + (res * 0.10);
             // Registro opcional para depuración en lugar de imprimir en consola
             LOGGER.fine("Calculando para cliente VIP...");
-        } else if (t == 2) {
+        } else if (tipoCliente == 2) {
              // Cliente Normal: sin descuento extra
              // IVA Normal
              res = res + (res * 0.21);
-        } else if (t == 3) {
+        } else if (tipoCliente == 3) {
             // Cliente Nuevo: recargo de gestion
             res = res + 2.5; // Recargo fijo
             // IVA Normal
