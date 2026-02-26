@@ -4,14 +4,14 @@ import java.util.logging.Logger;
 
 public class GestorPedidos {
 
-    private static final Logger LOGGER = Logger.getLogger(GestorPedidos.class.getName());
+ 
 
     /**
      * Calcula el precio final pero tiene muy malas prácticas.
      *
      * @param cantidad Cantidad de productos
-     * @param p Precio unitario
-     * @param t Tipo de cliente (1 = VIP, 2 = Normal, 3 = Nuevo)
+     * @param precio Precio unitario
+     * @param tipoCliente Tipo de cliente (1 = VIP, 2 = Normal, 3 = Nuevo)
      * @return precio final
      */
     public double calcular(int cantidad, double precio, int tipoCliente) {
