@@ -1,52 +1,53 @@
 package com.dam;
 
-import java.util.logging.Logger;
-
 public class GestorPedidos {
 
- 
-
     /**
-     * Calcula el precio final pero tiene muy malas prácticas.
-     *
-     * @param cantidad Cantidad de productos
-     * @param precio Precio unitario
-     * @param tipoCliente Tipo de cliente (1 = VIP, 2 = Normal, 3 = Nuevo)
-     * @return precio final
+     * Este es ahora tu método principal (orquestador).
+     * Llama a los otros dos para obtener el resultado final.
      */
     public double calcular(int cantidad, double precio, int tipoCliente) {
-        double resultado = 0;
+        double subtotal = subtotal(cantidad, precio);
+        return descuentoCliente(tipoCliente, subtotal);
+    }
 
-        // Validacion basica
+    // MÉTODO 1: Independiente
+    public double subtotal(int cantidad, double precio) {
+        // 1. Valida que el precio y la cantidad sean números positivos
         if (cantidad <= 0 || precio <= 0) {
-            return -1; // Codigo de error
+            return -1;
         }
 
-        // Logica compleja y sucia
+        // 2. Calcula el descuento por volumen
         if (cantidad > 50) {
-            // Descuento por volumen grande
-            resultado = cantidad * precio * 0.90; 
+            return cantidad * precio * 0.90;
         } else {
-            resultado = cantidad * precio;
+            return cantidad * precio;
         }
+    }
+
+    // MÉTODO 2: Calcula el descuento dependiendo del tipo de cliente
+    public double descuentoCliente(int tipoCliente, double subtotal) {
+        if (subtotal == -1) return -1; 
+
+        double resultado = subtotal;
 
         switch (tipoCliente) {
-        case 1:
-        	resultado = resultado - (resultado * 0.05);
-        	resultado = resultado + (resultado * 0.10);
-        break;
-        case 2:
-        	resultado = resultado + (resultado * 0.21);
-        break;
-        case 3:
-        	resultado = resultado + 2.5;
-        	resultado = resultado + (resultado * 0.21);
-        break;
-        default:
-        System.out.println("Número no reconocido.");
+            case 1:
+                resultado = resultado * 0.95;
+                resultado = resultado * 1.10;
+                break;
+            case 2:
+                resultado = resultado * 1.21;
+                break;
+            case 3:
+                resultado = (resultado + 2.5) * 1.21;
+                break;
+            default:
+                System.out.println("Número no reconocido.");
+                break;
+        }
         
         return resultado;
     }
-        return resultado;
-   }
 }
