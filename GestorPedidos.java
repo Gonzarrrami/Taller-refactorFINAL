@@ -2,10 +2,7 @@ package com.dam;
 
 public class GestorPedidos {
 
-    /**
-     * Este es ahora tu método principal (orquestador).
-     * Llama a los otros dos para obtener el resultado final.
-     */
+	//El método calcular ahora llama a los otros dos metodos en vez de calcular el resultado
     public double calcular(int cantidad, double precio, int tipoCliente) {
         double subtotal = subtotal(cantidad, precio);
         return descuentoCliente(tipoCliente, subtotal);
